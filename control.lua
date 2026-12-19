@@ -1,12 +1,12 @@
-script.on_event(defines.events.on_entity_settings_pasted, function (event)
+script.on_event(defines.events.on_entity_settings_pasted, function(event)
   local source_prototype = event.source.type == "entity-ghost" and event.source.ghost_prototype or event.source.prototype
   local destination_prototype = event.destination.type == "entity-ghost" and event.destination.ghost_prototype or event.destination.prototype
   local module_inv = source_prototype.type == "mining-drill" and defines.inventory.mining_drill_modules or
-      source_prototype.type == "assembling-machine" and defines.inventory.assembling_machine_modules or
-      source_prototype.type == "lab" and defines.inventory.lab_modules or
-      source_prototype.type == "beacon" and defines.inventory.beacon_modules or
-      source_prototype.type == "furnace" and defines.inventory.furnace_modules or
-      source_prototype.type == "rocket-silo" and defines.inventory.rocket_silo_modules
+    source_prototype.type == "assembling-machine" and defines.inventory.assembling_machine_modules or
+    source_prototype.type == "lab" and defines.inventory.lab_modules or
+    source_prototype.type == "beacon" and defines.inventory.beacon_modules or
+    source_prototype.type == "furnace" and defines.inventory.furnace_modules or
+    source_prototype.type == "rocket-silo" and defines.inventory.rocket_silo_modules
 
   local proxy = event.source.item_request_proxy
 
@@ -20,12 +20,12 @@ script.on_event(defines.events.on_entity_settings_pasted, function (event)
 
   if event.source.get_module_inventory() and event.source.get_module_inventory().get_item_count() > 0 then
     for _, stack in pairs(event.source.get_module_inventory().get_contents()) do
-      stacks[#stacks+1] = stack
+      stacks[#stacks + 1] = stack
     end
   end
 
   -- find any proxies that point to this entity
-  for _, proxy in pairs(event.source.surface.find_entities_filtered{name = "item-request-proxy", area = event.source.bounding_box}) do
+  for _, proxy in pairs(event.source.surface.find_entities_filtered { name = "item-request-proxy", area = event.source.bounding_box }) do
     if proxy.proxy_target == event.source then
 
       game.print("insert: " .. #proxy.insert_plan)
@@ -33,7 +33,7 @@ script.on_event(defines.events.on_entity_settings_pasted, function (event)
 
       -- might have one, neither, or both
       for _, list in pairs(proxy.insert_plan) do
-        game.print("some insertion", {skip = defines.print_skip.never})
+        game.print("some insertion", { skip = defines.print_skip.never })
         for _, item in pairs(list.items.in_inventory) do
           -- if the correct inventory
           if item.inventory == module_inv then
@@ -50,10 +50,10 @@ script.on_event(defines.events.on_entity_settings_pasted, function (event)
             end
 
             if not found then
-              stacks[#stacks+1] = {
+              stacks[#stacks + 1] = {
                 name = list.id.name,
                 quality = list.id.quality,
-                count = 1
+                count = 1,
               }
             end
           end
@@ -62,7 +62,7 @@ script.on_event(defines.events.on_entity_settings_pasted, function (event)
 
       -- remove entities that are in the removal plan
       for _, list in pairs(proxy.removal_plan) do
-        game.print("some removal", {skip = defines.print_skip.never})
+        game.print("some removal", { skip = defines.print_skip.never })
         for _, item in pairs(list.items.in_inventory) do
           -- if the correct inventory
           if item.inventory == module_inv then
@@ -88,7 +88,7 @@ script.on_event(defines.events.on_entity_settings_pasted, function (event)
 
   -- remove items if required
   if table_size(stacks) == 0 then return end
-  
+
   -- attempt to insert from player if it is not a ghost and player is not remote view
   if event.destination.get_module_inventory() and player.controller_type ~= defines.controllers.remote then
     -- if destination has modules, remove
@@ -98,10 +98,10 @@ script.on_event(defines.events.on_entity_settings_pasted, function (event)
     for index, stack in pairs(stacks) do
       if player.get_main_inventory().get_item_count(stack) > 0 then
         local removed = player.get_main_inventory().remove(stack)
-        event.destination.get_module_inventory().insert{
+        event.destination.get_module_inventory().insert {
           name = stack.name,
           quality = stack.quality,
-          count = removed
+          count = removed,
         }
         if stack.count == removed then
           stacks[index] = nil
@@ -112,7 +112,7 @@ script.on_event(defines.events.on_entity_settings_pasted, function (event)
 
   local new_request = {}
   for _, stack in pairs(stacks) do
-    
+
   end
 
   -- if event.destination.type ~= "entity-ghost" then
